@@ -1,0 +1,17 @@
+{
+  "name": "EYESHOT Xplains",
+  "short_name": "EYESHOT",
+  "description": "AI-powered YouTube channel assistant for EYESHOT Xplains",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#ff0000",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%230a0a0a'/><text y='140' font-size='130' text-anchor='middle' x='96'>👁</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

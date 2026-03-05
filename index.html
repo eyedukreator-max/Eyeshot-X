@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EYESHOT" />
+  <link rel="manifest" href="manifest.json" />
+  <title>EYESHOT Xplains</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #1a1a1a;
+      --border: #2a2a2a;
+      --red: #ff2020;
+      --red2: #cc0000;
+      --text: #f0f0f0;
+      --muted: #888;
+      --card: #161616;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--red);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(255,32,32,0.4);
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* NAV TABS */
+    .nav {
+      display: flex;
+      gap: 6px;
+      padding: 14px 18px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      flex-shrink: 0;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: white;
+      box-shadow: 0 0 12px rgba(255,32,32,0.3);
+    }
+
+    /* MAIN */
+    .main {
+      padding: 18px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* SECTION LABEL */
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      margin-top: 6px;
+    }
+
+    /* INPUT CARD */
+    .input-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .input-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      padding: 12px 14px;
+      resize: none;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus, input:focus {
+      border-color: var(--red);
+    }
+
+    textarea { min-height: 90px; }
+
+    .row { display: flex; gap: 10px; margin-bottom: 12px; }
+
+    select {
+      flex: 1;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      padding: 10px 12px;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: var(--red);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 20px rgba(255,32,32,0.25);
+    }
+
+    .btn-primary:active { transform: scale(0.97); background: var(--red2); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-copy {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+    .btn-copy:active { background: var(--border); color: var(--text); }
+
+    /* OUTPUT CARD */
+    .output-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 16px;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .output-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .output-text {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    /* LOADING */
+    .loading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 20px 0;
+      justify-content: center;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border);
+      border-top-color: var(--red);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* IDEA CARDS */
+    .idea-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+
+    .idea-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      animation: slideUp 0.3s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .idea-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: var(--red);
+      line-height: 1;
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+
+    .idea-text { font-size: 14px; line-height: 1.5; color: var(--text); }
+    .idea-tag { display: inline-block; margin-top: 6px; font-size: 11px; color: var(--muted); background: var(--bg3); border-radius: 6px; padding: 2px 8px; }
+
+    /* TIPS */
+    .tip-card {
+      background: var(--card);
+      border-left: 3px solid var(--red);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .tip-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; color: var(--text); }
+    .tip-body { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* CHAT */
+    .chat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .messages {
+      height: 340px;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      animation: slideUp 0.2s ease;
+    }
+
+    .msg.user {
+      background: var(--red);
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.ai {
+      background: var(--bg3);
+      color: var(--text);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg2);
+    }
+
+    .chat-input {
+      flex: 1;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      padding: 10px 14px;
+      outline: none;
+    }
+
+    .chat-send {
+      width: 42px;
+      height: 42px;
+      background: var(--red);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .chat-send:active { transform: scale(0.92); }
+
+    /* INSTALL BANNER */
+    .install-banner {
+      background: linear-gradient(135deg, #1a0000, #2a0808);
+      border: 1px solid #440000;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .install-icon { font-size: 28px; flex-shrink: 0; }
+    .install-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .install-text strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">
+    <div class="logo-icon">👁</div>
+    <div>
+      <div class="logo-text">EYESHOT</div>
+      <div class="logo-sub">Channel Assistant</div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="switchTab('titles')">✍️ Titles</button>
+  <button class="nav-btn" onclick="switchTab('ideas')">💡 Ideas</button>
+  <button class="nav-btn" onclick="switchTab('thumbnail')">🖼️ Thumbnail</button>
+  <button class="nav-btn" onclick="switchTab('growth')">📈 Growth</button>
+  <button class="nav-btn" onclick="switchTab('chat')">🤖 Ask AI</button>
+</nav>
+
+<div class="main">
+
+  <!-- ===== TITLES TAB ===== -->
+  <div id="tab-titles" class="tab-content active">
+    <p class="section-label">Title & Description Generator</p>
+    <div class="input-card">
+      <div class="input-label">What is your video about?</div>
+      <textarea id="title-topic" placeholder="e.g. How to install custom ROM on Realme X50 Pro, beginner tutorial..."></textarea>
+      <div class="row" style="margin-top:12px;">
+        <select id="title-category">
+          <option value="tech">Tech / Android</option>
+          <option value="gaming">Gaming / BGMI</option>
+          <option value="education">Education / Science</option>
+          <option value="tutorial">Tutorial / How-to</option>
+          <option value="review">Review / Tips</option>
+        </select>
+        <select id="title-tone">
+          <option value="clickbait">🔥 Clickbait</option>
+          <option value="informative">📚 Informative</option>
+          <option value="casual">😎 Casual</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="generateTitles()">GENERATE TITLES</button>
+    </div>
+    <div id="titles-output"></div>
+  </div>
+
+  <!-- ===== IDEAS TAB ===== -->
+  <div id="tab-ideas" class="tab-content">
+    <p class="section-label">Video Idea Brainstormer</p>
+    <div class="install-banner">
+      <div class="install-icon">🎯</div>
+      <div class="install-text">
+        <strong>Niche-specific ideas</strong>
+        Pick your content niche and get fresh video ideas tailored for your audience.
+      </div>
+    </div>
+    <div class="input-card">
+      <div class="input-label">Your niche or a topic to explore</div>
+      <input type="text" id="ideas-niche" placeholder="e.g. Android ROM flashing, BGMI tips, Class 8 science..." />
+      <div class="row" style="margin-top:12px;">
+        <select id="ideas-count">
+          <option value="5">5 ideas</option>
+          <option value="10">10 ideas</option>
+        </select>
+        <select id="ideas-type">
+          <option value="trending">🔥 Trending</option>
+          <option value="evergreen">🌱 Evergreen</option>
+          <option value="series">📺 Series</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="generateIdeas()">BRAINSTORM IDEAS</button>
+    </div>
+    <div id="ideas-output"></div>
+  </div>
+
+  <!-- ===== THUMBNAIL TAB ===== -->
+  <div id="tab-thumbnail" class="tab-content">
+    <p class="section-label">Thumbnail Text Suggester</p>
+    <div class="input-card">
+      <div class="input-label">Video title or topic</div>
+      <input type="text" id="thumb-topic" placeholder="e.g. How to ROOT MI A1 in 2025" />
+      <div class="input-label" style="margin-top:12px;">Thumbnail style</div>
+      <select id="thumb-style" style="width:100%; margin-bottom:12px;">
+        <option value="shocked">😱 Shocked / Reaction</option>
+        <option value="bold">💥 Bold Text Only</option>
+        <option value="tutorial">🔧 Tutorial / Step</option>
+        <option value="versus">⚔️ Versus / Compare</option>
+        <option value="reveal">🎯 Reveal / Secret</option>
+      </select>
+      <button class="btn-primary" onclick="generateThumbnail()">SUGGEST THUMBNAIL TEXT</button>
+    </div>
+    <div id="thumb-output"></div>
+  </div>
+
+  <!-- ===== GROWTH TAB ===== -->
+  <div id="tab-growth" class="tab-content">
+    <p class="section-label">Channel Growth Tips</p>
+    <div id="growth-static">
+      <div class="tip-card">
+        <div class="tip-title">🎯 Upload Consistently</div>
+        <div class="tip-body">Aim for at least 1–2 videos/week. Consistency signals YouTube's algorithm that your channel is active and trustworthy.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-title">🔍 SEO in Titles & Tags</div>
+        <div class="tip-body">Use keywords people actually search. "How to install custom ROM on Realme" beats "My Phone Setup" every time.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-title">🖼️ Thumbnails = 80% of CTR</div>
+        <div class="tip-body">Use contrast, bold text (max 5 words), and a human face or device. Your BGMI thumbnails already use this — keep it up!</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-title">📌 Playlists = Watch Time</div>
+        <div class="tip-body">Group your tech tutorials into playlists. Viewers who finish one are auto-played the next, boosting your watch hours.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-title">💬 Reply to Every Comment</div>
+        <div class="tip-body">In your first 500 subscribers phase, replying to comments builds loyalty and boosts engagement signals to the algorithm.</div>
+      </div>
+      <div class="divider"></div>
+      <p class="section-label">AI Growth Advice</p>
+      <div class="input-card">
+        <div class="input-label">Ask for personalized advice</div>
+        <textarea id="growth-question" placeholder="e.g. My tech videos get 50 views but my gaming clips get 200 — what should I focus on?"></textarea>
+        <button class="btn-primary" style="margin-top:12px;" onclick="getGrowthAdvice()">GET ADVICE</button>
+      </div>
+      <div id="growth-output"></div>
+    </div>
+  </div>
+
+  <!-- ===== CHAT TAB ===== -->
+  <div id="tab-chat" class="tab-content">
+    <p class="section-label">Ask the AI Anything</p>
+    <div class="chat-box">
+      <div class="messages" id="chat-messages">
+        <div class="msg ai">Hey! I'm your EYESHOT channel assistant 👁<br><br>Ask me anything — titles, ideas, thumbnails, YouTube strategy, or even specific questions about your content.</div>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chat-input" type="text" placeholder="Ask anything about your channel..." onkeydown="if(event.key==='Enter')sendChat()" />
+        <button class="chat-send" onclick="sendChat()">➤</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const CHANNEL = "EYESHOT Xplains";
+  const CHANNEL_CONTEXT = `You are an AI assistant for the YouTube channel "${CHANNEL}". 
+The channel covers: Android ROM/root tutorials (Realme, MI), gaming highlights (BGMI), educational content (Class 8 Science), and Mac tips. 
+The audience is young Indian tech enthusiasts. Be direct, energetic, and use emojis sparingly.`;
+
+  function switchTab(name) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  async function callClaude(prompt) {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: CHANNEL_CONTEXT,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await res.json();
+    return data.content?.[0]?.text || "Something went wrong. Try again.";
+  }
+
+  function showLoading(id) {
+    document.getElementById(id).innerHTML = `<div class="loading"><div class="spinner"></div> Generating...</div>`;
+  }
+
+  function outputCard(title, text, id) {
+    document.getElementById(id).innerHTML = `
+      <div class="output-card">
+        <div class="output-header">
+          <span class="output-title">${title}</span>
+          <button class="btn-copy" onclick="copyText(this, \`${text.replace(/`/g,'\\`')}\`)">Copy</button>
+        </div>
+        <div class="output-text">${text}</div>
+      </div>`;
+  }
+
+  function copyText(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = "✓ Copied";
+      setTimeout(() => btn.textContent = "Copy", 1500);
+    });
+  }
+
+  async function generateTitles() {
+    const topic = document.getElementById('title-topic').value.trim();
+    if (!topic) return alert("Please describe your video first.");
+    const cat = document.getElementById('title-category').value;
+    const tone = document.getElementById('title-tone').value;
+    showLoading('titles-output');
+    const result = await callClaude(
+      `Generate 5 YouTube video titles and 1 short description for a ${cat} video about: "${topic}".
+Tone: ${tone}. Format: list the 5 titles numbered, then write "---" then write the description (under 150 words, with relevant hashtags).`
+    );
+    outputCard("Generated Titles & Description", result, 'titles-output');
+  }
+
+  async function generateIdeas() {
+    const niche = document.getElementById('ideas-niche').value.trim();
+    if (!niche) return alert("Please enter a niche or topic.");
+    const count = document.getElementById('ideas-count').value;
+    const type = document.getElementById('ideas-type').value;
+    showLoading('ideas-output');
+    const result = await callClaude(
+      `Give me ${count} ${type} YouTube video ideas for the niche: "${niche}" for channel ${CHANNEL}.
+For each idea: write the title, one sentence explanation, and a content category tag. Number them.`
+    );
+
+    // Parse into cards
+    const lines = result.split('\n').filter(l => l.trim());
+    let html = '<div class="idea-grid">';
+    let current = { num: '', text: '', tag: '' };
+    let cards = [];
+    let buffer = [];
+
+    result.split(/\n(?=\d+[\.\)])/).forEach((block, i) => {
+      if (!block.trim()) return;
+      const numMatch = block.match(/^(\d+)[.\)]/);
+      const num = numMatch ? numMatch[1] : (i+1).toString();
+      const body = block.replace(/^\d+[.\)]\s*/, '').trim();
+      const tagMatch = body.match(/\[([^\]]+)\]|Category:\s*(.+)/i);
+      const tag = tagMatch ? (tagMatch[1] || tagMatch[2]) : '';
+      const text = body.replace(/\[([^\]]+)\]/g, '').replace(/Category:\s*.+/i, '').trim();
+      cards.push({ num, text, tag });
+    });
+
+    if (cards.length === 0) {
+      outputCard("Video Ideas", result, 'ideas-output');
+      return;
+    }
+
+    cards.forEach(c => {
+      html += `<div class="idea-card">
+        <div class="idea-num">${c.num}</div>
+        <div>
+          <div class="idea-text">${c.text}</div>
+          ${c.tag ? `<span class="idea-tag">${c.tag}</span>` : ''}
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+    document.getElementById('ideas-output').innerHTML = html;
+  }
+
+  async function generateThumbnail() {
+    const topic = document.getElementById('thumb-topic').value.trim();
+    if (!topic) return alert("Please enter a video title or topic.");
+    const style = document.getElementById('thumb-style').value;
+    showLoading('thumb-output');
+    const result = await callClaude(
+      `Suggest thumbnail text options for a YouTube video: "${topic}".
+Style: ${style}. 
+Give 4 options. For each: the main bold headline (max 4 words, ALL CAPS), a sub-text (optional, 3-5 words), suggested background color or vibe, and emoji or visual element to use. Number them.`
+    );
+    outputCard("Thumbnail Text Options", result, 'thumb-output');
+  }
+
+  async function getGrowthAdvice() {
+    const q = document.getElementById('growth-question').value.trim();
+    if (!q) return alert("Please type your question.");
+    showLoading('growth-output');
+    const result = await callClaude(
+      `Give strategic YouTube channel growth advice for ${CHANNEL}. Question: ${q}. Be specific, actionable, concise.`
+    );
+    outputCard("Growth Advice", result, 'growth-output');
+  }
+
+  // CHAT
+  const chatHistory = [];
+
+  async function sendChat() {
+    const input = document.getElementById('chat-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+    input.value = '';
+
+    addMessage(msg, 'user');
+    chatHistory.push({ role: "user", content: msg });
+
+    const typing = addMessage("...", 'ai');
+
+    try {
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-20250514",
+          max_tokens: 1000,
+          system: CHANNEL_CONTEXT,
+          messages: chatHistory
+        })
+      });
+      const data = await res.json();
+      const reply = data.content?.[0]?.text || "Something went wrong.";
+      typing.textContent = reply;
+      chatHistory.push({ role: "assistant", content: reply });
+    } catch(e) {
+      typing.textContent = "Error connecting to AI. Please try again.";
+    }
+
+    document.getElementById('chat-messages').scrollTop = 9999;
+  }
+
+  function addMessage(text, role) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = `msg ${role}`;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    return div;
+  }
+
+  // PWA Install
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+</script>
+
+</body>
+</html>
